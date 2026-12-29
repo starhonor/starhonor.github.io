@@ -4,7 +4,17 @@ Bilingual/multilingual corporate site + 11-language 2026 product catalogue for
 **Guangdong Zhongyu Shenglong New Energy Co., Ltd.** (China) and **NEXWATT SDN. BHD.** (Malaysia).
 
 This repository **is** the GitHub Pages site root. No build step, no framework, no dependencies —
-pure HTML/CSS/JS, ready to be served from `https://<user>.github.io/<repo>/`.
+pure HTML/CSS/JS.
+
+**Live site: https://starhonor.github.io/** — repository
+[`starhonor/starhonor.github.io`](https://github.com/starhonor/starhonor.github.io),
+Pages source = GitHub Actions (`build_type: workflow`).
+
+> The requested `zysl.github.io` domain belongs to the pre-existing GitHub **organization** `zysl`
+> (created 2018, not owned by the `starhonor` account), so it cannot be used for this deployment.
+> The user-site domain `starhonor.github.io` was used instead at the owner's direction.
+> If you later gain admin rights on the `zysl` organisation, create `zysl/zysl.github.io`,
+> push this same repository there, and add a `CNAME` only if you also own a custom domain.
 
 ## Contents
 
@@ -23,7 +33,13 @@ pure HTML/CSS/JS, ready to be served from `https://<user>.github.io/<repo>/`.
 
 All links are **relative**, so the site works both at a domain root and under a project sub-path.
 
-## Publish (first time)
+## Publish (first time — already done on 2026-12-29)
+
+The repo `starhonor/starhonor.github.io` was created with the GitHub API, Pages was set to
+`build_type: workflow`, and `main` was pushed. Any later `git push` re-deploys automatically via
+`.github/workflows/deploy-pages.yml`. Keep the repo **public** (free-account requirement).
+
+For reference, the equivalent manual routes are below.
 
 ### Option A — GitHub web UI (no token needed)
 

@@ -4,9 +4,13 @@
 #   GITHUB_USER=xxx GITHUB_REPO=xxx GITHUB_TOKEN=ghp_xxx bash deploy.sh
 set -euo pipefail
 
-: "${GITHUB_USER:?set GITHUB_USER to your GitHub username}"
-: "${GITHUB_REPO:?set GITHUB_REPO to the repo name}"
+: "${GITHUB_USER:=starhonor}"
+: "${GITHUB_REPO:=starhonor.github.io}"
 : "${GITHUB_TOKEN:?set GITHUB_TOKEN to a PAT with repo scope}"
+SITE_URL="https://${GITHUB_USER}.github.io/"
+if [ "${GITHUB_REPO}" != "${GITHUB_USER}.github.io" ]; then
+  SITE_URL="https://${GITHUB_USER}.github.io/${GITHUB_REPO}/"
+fi
 
 API="https://api.github.com"
 HDR=(-H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28")
@@ -16,7 +20,7 @@ code=$(curl -sS -o /tmp/zysl_repo.json -w '%{http_code}' "${HDR[@]}" "${API}/rep
 if [ "$code" = "404" ]; then
   echo ">> Creating repository ..."
   curl -sS -X POST "${HDR[@]}" "${API}/user/repos" \
-    -d "{\"name\":\"${GITHUB_REPO}\",\"description\":\"ZYSL New Energy | 11-language small wind & solar hybrid product catalogue\",\"homepage\":\"https://${GITHUB_USER}.github.io/${GITHUB_REPO}/\",\"private\":false,\"has_issues\":false,\"has_projects\":false,\"has_wiki\":false}" \
+    -d "{\"name\":\"${GITHUB_REPO}\",\"description\":\"ZYSL New Energy | 11-language small wind & solar hybrid product catalogue\",\"homepage\":\"${SITE_URL}\",\"private\":false,\"has_issues\":false,\"has_projects\":false,\"has_wiki\":false}" \
     -o /tmp/zysl_create.json
   grep -q '"full_name"' /tmp/zysl_create.json || { echo "Create failed:"; cat /tmp/zysl_create.json; exit 1; }
   echo ">> Repository created."
@@ -44,7 +48,7 @@ curl -sS -X POST "${HDR[@]}" "${API}/repos/${GITHUB_USER}/${GITHUB_REPO}/pages" 
   -d '{"build_type":"workflow"}' -o /tmp/zysl_pages.json || true
 
 echo
-echo "Done.  https://${GITHUB_USER}.github.io/${GITHUB_REPO}/"
+echo "Done.  ${SITE_URL}"
 echo "If Pages is not live in ~2 min, check:"
 echo "  https://github.com/${GITHUB_USER}/${GITHUB_REPO}/actions"
 echo "  Settings -> Pages -> Build and deployment -> Source: GitHub Actions"
